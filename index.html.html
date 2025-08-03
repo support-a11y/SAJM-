@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAJM Reimbursement Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #ff416c, #9933ff);
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      height: auto;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .tab {
+      width: 280px;
+      height: 280px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .tab-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .tab:hover .tab-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tab-front,
+    .tab-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backface-visibility: hidden;
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-front {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+    }
+
+    .tab.purple .tab-front {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    }
+
+    .tab-back {
+      background: #111;
+      transform: rotateY(180deg);
+      color: #ff69b4;
+      font-size: 1.2rem;
+      border: 2px dashed #ff69b4;
+    }
+
+    .tab-front span {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-front h3 {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .content {
+      display: none;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #111;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08);
+      scroll-margin-top: 100px;
+    }
+
+    .content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .instructions {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #111;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08);
+      line-height: 1.6;
+    }
+
+    .instructions h3 {
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+      color: #ff69b4;
+      position: relative;
+    }
+
+    .instructions ul li {
+      margin: 0.5rem 0;
+      transition: transform 0.3s ease;
+    }
+
+    .instructions ul li:hover {
+      transform: translateX(10px);
+      color: #0ff;
+    }
+
+    @media (max-width: 900px) {
+      .tab {
+        width: 90%;
+        height: 240px;
+      }
+
+      .tab-container {
+        height: auto;
+        padding-bottom: 4rem;
+      }
+
+      .content iframe {
+        height: 450px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>SAJM Reimbursement Dashboard</header>
+
+  <div class="tab-container">
+    <div class="tab red" onclick="showTab('template')">
+      <div class="tab-inner">
+        <div class="tab-front">
+          <span>📊</span>
+          <h3>Reimbursement Template</h3>
+        </div>
+        <div class="tab-back">
+          Click to view the Template Sheet
+        </div>
+      </div>
+    </div>
+
+    <div class="tab purple" onclick="showTab('form')">
+      <div class="tab-inner">
+        <div class="tab-front">
+          <span>🧾</span>
+          <h3>Reimbursement Form</h3>
+        </div>
+        <div class="tab-back">
+          Fill out the online form
+        </div>
+      </div>
+    </div>
+
+    <div class="tab red" onclick="showTab('response')">
+      <div class="tab-inner">
+        <div class="tab-front">
+          <span>📂</span>
+          <h3>Response File</h3>
+        </div>
+        <div class="tab-back">
+          View all submissions
+        </div>
+      </div>
+    </div>
+
+    <div class="tab purple" onclick="showTab('travel')">
+      <div class="tab-inner">
+        <div class="tab-front">
+          <span>🚗</span>
+          <h3>Travel Policy</h3>
+        </div>
+        <div class="tab-back">
+          Final Travel Policy for Teams
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h3>📥 Instruction for Excel Format Submission</h3>
+    <ul>
+      <li>🔽 Download the Excel reimbursement template</li>
+      <li>🗑️ Delete the sample line items before filling</li>
+      <li>✍️ Enter all required details as per your expense claims</li>
+      <li>📤 Upload the completed file in the designated section of Google form</li>
+      <li>⚠️ Ensure accuracy to avoid delays in processing</li>
+    </ul>
+    <p style="margin-top:1rem;">Incomplete or incorrect submissions may lead to delays in approval or rejection of claims.</p>
+    <p>✅ Kindly ensure:</p>
+    <ul>
+      <li>All line items are clearly mentioned</li>
+      <li>Relevant expense category, description, amount, and supporting remarks are filled</li>
+      <li>Receipts are attached wherever applicable</li>
+      <li>If the number of line items exceeds the visible space, expand the table to accommodate all entries</li>
+    </ul>
+  </div>
+
+  <div id="template" class="content">
+    <h2>📊 Reimbursement Template</h2>
+    <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTqz90mJ6VGqHR1Bbi3xEyB9F7FG9xFJHtN1EnzUxbHJ7HQmtRwTSoq_8TOLCC6cPRyt6aMPojIEk-k/pubhtml?gid=0&single=true"></iframe>
+  </div>
+
+  <div id="form" class="content">
+    <h2>🧾 Reimbursement Form</h2>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfXDzgq82fMd0VBLfxrVSxJQAaVRJHSW_F_DQ1aKM6EuHs0Nw/viewform?embedded=true" frameborder="0">Loading…</iframe>
+  </div>
+
+  <div id="response" class="content">
+    <h2>📂 Response File Details</h2>
+    <iframe src="https://docs.google.com/spreadsheets/d/1pCs3ibiYLgTRF9boFC156GOTK1_vp81gPCbI2wAMtwk/edit?usp=sharing"></iframe>
+  </div>
+
+  <div id="travel" class="content">
+    <h2>🚗 Final Travel Policy</h2>
+    <h3 style="color:#0ff">1️⃣ RM & ZM</h3>
+    <iframe src="https://docs.google.com/document/d/11KF73CQ25RZlb8-Cn-NIZUqx8wMnLSEf/preview" allow="autoplay"></iframe>
+    <h3 style="margin-top:2rem; color:#0ff">2️⃣ Warehouse Manager & Below</h3>
+    <iframe src="https://docs.google.com/document/d/11N8TREbZAaciCds_2kaejU5k5mzxRSxN/preview" allow="autoplay"></iframe>
+  </div>
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.content').forEach(el => el.style.display = 'none');
+      const target = document.getElementById(id);
+      target.style.display = 'block';
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
